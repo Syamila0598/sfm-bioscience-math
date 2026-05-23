@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application of Derivatives in Malaysian Food Security</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4; /* Light green background, fitting for agriculture/food security */
+            color: #1f2937;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        #chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen flex flex-col items-center">
+
+    <header class="max-w-4xl w-full text-center mb-8">
+        <h1 class="text-3xl md:text-4xl font-bold text-green-800 mb-2">Calculus in Action: Securing Malaysia's Food Supply</h1>
+        <p class="text-lg text-gray-700">Understanding Growth Rates with Derivatives</p>
+    </header>
+
+    <main class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left Column: Context and Math -->
+        <div class="lg:col-span-1 flex flex-col gap-6">
+            
+            <!-- Context Box -->
+            <section class="glass-panel p-6 rounded-2xl">
+                <h2 class="text-xl font-semibold text-green-700 mb-3 flex items-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    The Bioscience Scenario
+                </h2>
+                <p class="text-sm leading-relaxed mb-3">
+                    As an SFM (Food Security) student, understanding crop yield dynamics is crucial. Let's model the growth of a staple crop, <strong>Padi (Rice)</strong>, in a typical Malaysian controlled environment (e.g., modern glasshouse or optimized field plot) over a 120-day season.
+                </p>
+                <p class="text-sm leading-relaxed text-gray-600 italic">
+                    Data abstraction loosely based on typical sigmoidal growth patterns of tropical rice varieties observed by bodies like MARDI (Malaysian Agricultural Research and Development Institute).
+                </p>
+            </section>
+
+            <!-- Math Box -->
+            <section class="glass-panel p-6 rounded-2xl">
+                <h2 class="text-xl font-semibold text-green-700 mb-3 flex items-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    The Mathematics
+                </h2>
+                <div class="mb-4">
+                    <p class="font-semibold text-sm mb-1">Growth Function, f(x):</p>
+                    <div class="bg-gray-100 p-3 rounded-lg font-mono text-xs overflow-x-auto text-center border border-gray-200">
+                        f(x) = 1000 / (1 + e<sup>-0.08(x - 60)</sup>)
+                    </div>
+                    <p class="text-xs mt-1 text-gray-500">x = days planted, f(x) = Biomass (kg/hectare)</p>
+                </div>
+                
+                <div>
+                    <p class="font-semibold text-sm mb-1">Derivative (Growth Rate), f'(x):</p>
+                    <div class="bg-blue-50 p-3 rounded-lg font-mono text-xs overflow-x-auto text-center border border-blue-200">
+                        f'(x) = 80e<sup>-0.08(x - 60)</sup> / (1 + e<sup>-0.08(x - 60)</sup>)<sup>2</sup>
+                    </div>
+                    <p class="text-xs mt-1 text-gray-500">f'(x) = Rate of biomass accumulation (kg/day)</p>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Right Column: Interactive Chart -->
+        <div class="lg:col-span-2 flex flex-col gap-6">
+            <section class="glass-panel p-6 rounded-2xl flex-grow flex flex-col">
+                <h2 class="text-xl font-semibold text-green-700 mb-2">Interactive Growth Model</h2>
+                <p class="text-sm text-gray-600 mb-4">Click anywhere on the line graph to calculate the instantaneous growth rate (derivative) at that specific day.</p>
+                
+                <div id="chart-container" class="bg-white rounded-xl p-2 border border-gray-100 flex-grow">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Result Box (Hidden until clicked) -->
+            <section id="result-box" class="glass-panel p-6 rounded-2xl hidden transform transition-all duration-300">
+                <h3 class="text-lg font-bold text-blue-800 mb-2 border-b border-blue-200 pb-2">Analysis at Day <span id="display-day" class="text-2xl">--</span></h3>
+                
+                <div class="grid grid-cols-2 gap-4 mt-4">
+                    <div class="bg-green-50 p-4 rounded-xl border border-green-100">
+                        <p class="text-xs text-green-600 font-semibold uppercase tracking-wide">Total Biomass f(x)</p>
+                        <p class="text-2xl font-bold text-green-900 mt-1"><span id="display-biomass">--</span> <span class="text-sm font-normal">kg/ha</span></p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 shadow-inner">
+                        <p class="text-xs text-blue-600 font-semibold uppercase tracking-wide">Growth Rate f'(x)</p>
+                        <p class="text-2xl font-bold text-blue-900 mt-1"><span id="display-rate">--</span> <span class="text-sm font-normal">kg/day</span></p>
+                    </div>
+                </div>
+
+                <div class="mt-4 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-xl">
+                    <p class="font-semibold text-yellow-800 mb-1">Layman Explanation:</p>
+                    <p id="display-explanation" class="text-sm text-gray-700">Click a point on the graph to see what it means.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Mathematical Functions based on a Logistic Growth Model
+        // Common in biological systems where growth is initially exponential, 
+        // slows as resources become scarce, and levels off at carrying capacity.
+
+        const K = 10000; // Carrying capacity (max biomass kg/ha)
+        const r = 0.1;   // Growth rate parameter
+        const midpoint = 60; // Day of maximum growth (inflection point)
+
+        // f(x): Logistic Growth Function
+        function calculateBiomass(day) {
+            return K / (1 + Math.exp(-r * (day - midpoint)));
+        }
+
+        // f'(x): Derivative of the Logistic Growth Function
+        function calculateGrowthRate(day) {
+            const expTerm = Math.exp(-r * (day - midpoint));
+            const numerator = K * r * expTerm;
+            const denominator = Math.pow((1 + expTerm), 2);
+            return numerator / denominator;
+        }
+
+        // Generate Data Arrays for the Chart (Day 0 to 120)
+        const days = Array.from({length: 121}, (_, i) => i);
+        const biomassData = days.map(day => calculateBiomass(day));
+        // We calculate the derivative data just for the visualization line, 
+        // actual calculation happens on click for accuracy
+        const rateData = days.map(day => calculateGrowthRate(day));
+
+        // Initialize Chart.js
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        
+        const growthChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: days,
+                datasets: [
+                    {
+                        label: 'Total Padi Biomass f(x)',
+                        data: biomassData,
+                        borderColor: 'rgb(34, 197, 94)', // Green
+                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                        borderWidth: 3,
+                        pointRadius: 0, // Hide points for smoother look
+                        pointHoverRadius: 6,
+                        pointBackgroundColor: 'white',
+                        fill: true,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Growth Rate f\'(x) (Scaled for visual)',
+                        data: rateData.map(v => v * 10), // Scaled up so it's visible on same axis
+                        borderColor: 'rgba(59, 130, 246, 0.5)', // Blue, semi-transparent
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        pointRadius: 0,
+                        fill: false,
+                        yAxisID: 'y',
+                        hidden: false // Show by default to illustrate the concept
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    tooltip: {
+                        enabled: false // Custom interaction handles display
+                    },
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            font: { family: 'Inter' }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Days after Planting (x)',
+                            font: { family: 'Inter', weight: 'bold' }
+                        },
+                        grid: { display: false }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Biomass (kg/hectare)',
+                            font: { family: 'Inter', weight: 'bold' }
+                        },
+                        beginAtZero: true
+                    }
+                },
+                onClick: (event, elements, chart) => {
+                    if (elements.length > 0) {
+                        // Get the index of the clicked data point
+                        const dataIndex = elements[0].index;
+                        const dayClicked = days[dataIndex];
+                        
+                        updateResultBox(dayClicked);
+                        
+                        // Add a temporary visual indicator (point) where clicked
+                        updateChartPointer(chart, dataIndex);
+                    }
+                }
+            }
+        });
+
+        // Function to update the UI with calculated math
+        function updateResultBox(day) {
+            const biomass = calculateBiomass(day);
+            const growthRate = calculateGrowthRate(day);
+            
+            // Update DOM elements
+            document.getElementById('display-day').textContent = day;
+            document.getElementById('display-biomass').textContent = biomass.toFixed(1);
+            document.getElementById('display-rate').textContent = growthRate.toFixed(2);
+            
+            // Generate contextual layman explanation based on the derivative
+            const explanationEl = document.getElementById('display-explanation');
+            
+            if (day < 20) {
+                explanationEl.innerHTML = `<strong>Early Stage:</strong> The crop is just establishing. The derivative f'(x) is low (${growthRate.toFixed(2)} kg/day), meaning growth is slow. Fertilizer applied now should be focused on root development, not bulk foliage.`;
+            } else if (day >= 20 && day < 50) {
+                explanationEl.innerHTML = `<strong>Acceleration Phase:</strong> The derivative f'(x) is rapidly increasing. The plant is adding mass faster every day. This is a critical window for nitrogen application in Malaysian fields to support this rapid vegetative growth.`;
+            } else if (day >= 50 && day <= 70) {
+                 explanationEl.innerHTML = `<strong>Peak Growth (Inflection Point):</strong> Right around day 60, the derivative f'(x) reaches its absolute maximum. The crop is growing as fast as it ever will. Mathematically, this is where the second derivative f''(x) = 0. Agronomically, resource demand is at its peak.`;
+            } else if (day > 70 && day < 100) {
+                explanationEl.innerHTML = `<strong>Deceleration (Grain Filling):</strong> The total mass f(x) is still increasing, but the derivative f'(x) is going down. Growth is slowing as energy shifts from making leaves to filling the rice grains.`;
+            } else {
+                explanationEl.innerHTML = `<strong>Maturation:</strong> The derivative f'(x) approaches zero. The crop has reached its maximum potential mass (carrying capacity). It's time to prepare for harvesting, as leaving it longer won't yield more mass.`;
+            }
+
+            // Show the result box with a smooth animation
+            const resultBox = document.getElementById('result-box');
+            resultBox.classList.remove('hidden');
+            // Small delay to allow display:block to apply before animating opacity
+            setTimeout(() => {
+                resultBox.classList.add('opacity-100');
+            }, 10);
+            
+            // Optional: Scroll to result box on mobile
+            if (window.innerWidth < 1024) {
+                 resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // Helper to show a point on the chart where the user clicked
+        let activePointIndex = -1;
+        function updateChartPointer(chart, index) {
+            // Reset previous points
+            chart.data.datasets[0].pointRadius = chart.data.datasets[0].data.map((_, i) => i === index ? 8 : 0);
+            chart.data.datasets[0].pointBackgroundColor = chart.data.datasets[0].data.map((_, i) => i === index ? '#166534' : 'white');
+            chart.update();
+        }
+        
+        // Initial animation trigger
+        setTimeout(() => {
+            const chartArea = document.getElementById('chart-container');
+            chartArea.classList.add('animate-pulse');
+            setTimeout(() => chartArea.classList.remove('animate-pulse'), 1000);
+        }, 500);
+
+    </script>
+</body>
+</html>
